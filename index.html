@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atlas Fund Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">A</div>
+          <div>
+            <p class="eyebrow">Fund Operations</p>
+            <h1>Atlas Admin</h1>
+          </div>
+        </div>
+
+        <nav class="nav">
+          <button class="nav-item active" data-view-target="overview-view">
+            Overview
+          </button>
+          <button class="nav-item" data-view-target="tasks-view">
+            Pending Tasks
+          </button>
+          <button class="nav-item" data-view-target="capital-calls-view">
+            Capital Calls
+          </button>
+          <button class="nav-item" data-view-target="investments-view">
+            Investments
+          </button>
+          <button class="nav-item" data-view-target="expenses-view">
+            Expenses
+          </button>
+          <button class="nav-item" data-view-target="income-view">
+            Income
+          </button>
+        </nav>
+
+        <section class="sidebar-card">
+          <p class="eyebrow">Operations Pulse</p>
+          <h2>Today</h2>
+          <div class="sidebar-metric">
+            <span>Unreconciled bank accounts</span>
+            <strong>3</strong>
+          </div>
+          <div class="sidebar-metric">
+            <span>Pending review tasks</span>
+            <strong id="sidebar-task-count">0</strong>
+          </div>
+          <div class="sidebar-metric">
+            <span>Manual exceptions</span>
+            <strong id="sidebar-exception-count">0</strong>
+          </div>
+        </section>
+      </aside>
+
+      <main class="main">
+        <section class="view" id="overview-view">
+          <header class="hero">
+            <div>
+              <p class="eyebrow">Qapita-inspired prototype</p>
+              <h2>Northstar Ventures Fund II</h2>
+              <p class="hero-copy">
+                A clean operating cockpit for capital calls, investments,
+                receipts, expenses, and bank reconciliation.
+              </p>
+            </div>
+
+            <div class="hero-actions">
+              <button class="ghost-button">Book review</button>
+              <button class="primary-button" data-open-agent="fund_ops">
+                Open Ops Assistant
+              </button>
+            </div>
+          </header>
+
+          <section class="stats-grid">
+            <article class="stat-card accent-card">
+              <p class="stat-label">Committed Capital</p>
+              <h3>$420.0M</h3>
+              <span class="stat-foot">28 LPs and 1 GP</span>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Capital Called</p>
+              <h3>$318.6M</h3>
+              <span class="stat-foot">75.9% utilization</span>
+            </article>
+            <article class="stat-card">
+              <p class="stat-label">Open Receipts</p>
+              <h3>$14.2M</h3>
+              <span class="stat-foot">6 notices awaiting settlement</span>
+            </article>
+            <article class="stat-card blue-card">
+              <p class="stat-label">Available Cash</p>
+              <h3>$31.8M</h3>
+              <span class="stat-foot">Across 3 bank accounts</span>
+            </article>
+          </section>
+
+          <section class="overview-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Fund Data</p>
+                  <h3>Operating snapshot</h3>
+                </div>
+                <span class="badge info">Live portfolio</span>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>Latest activity</th>
+                      <th>Outstanding</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Capital Calls</td>
+                      <td>March notice issued for $22.4M</td>
+                      <td>6 receipts pending</td>
+                      <td><span class="badge warning">Awaiting bank</span></td>
+                    </tr>
+                    <tr>
+                      <td>Investments</td>
+                      <td>Lattice Bio Series C wire</td>
+                      <td>2 debits to verify</td>
+                      <td><span class="badge info">In progress</span></td>
+                    </tr>
+                    <tr>
+                      <td>Expenses</td>
+                      <td>Audit, legal, and admin fees</td>
+                      <td>1 accrual not paid</td>
+                      <td><span class="badge success">Healthy</span></td>
+                    </tr>
+                    <tr>
+                      <td>Income</td>
+                      <td>Interest and dividend inflows</td>
+                      <td>1 inflow to classify</td>
+                      <td><span class="badge warning">Review</span></td>
+                    </tr>
+                    <tr>
+                      <td>Realizations</td>
+                      <td>ApexCloud partial exit</td>
+                      <td>0 pending</td>
+                      <td><span class="badge success">Reconciled</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="stack">
+              <article class="panel inbox-panel">
+                <div class="panel-head">
+                  <div>
+                    <p class="eyebrow">Operations Inbox</p>
+                    <h3>Specialist agents</h3>
+                  </div>
+                  <span class="badge info">Scalable by design</span>
+                </div>
+                <div class="inbox-list">
+                  <button class="agent-card" data-open-agent="investor_collections">
+                    <div class="agent-card-head">
+                      <strong>Collections Agent</strong>
+                      <span class="badge warning">Action due</span>
+                    </div>
+                    <span class="badge info subtle-badge">Health Check Agent</span>
+                    <p>
+                      4 LP capital call due dates are within 2 business days.
+                      Do you want to send reminders?
+                    </p>
+                    <small>Capital calls · LP follow-ups · Reminders</small>
+                  </button>
+
+                  <button class="agent-card" data-open-agent="portfolio_reporting">
+                    <div class="agent-card-head">
+                      <strong>Portfolio Reporting Agent</strong>
+                      <span class="badge warning">Missing KPI</span>
+                    </div>
+                    <span class="badge info subtle-badge">Health Check Agent</span>
+                    <p>
+                      ApexCloud has not uploaded March KPIs. Do you want to
+                      notify the company contact?
+                    </p>
+                    <small>Portfolio companies · KPI collection · Follow-up</small>
+                  </button>
+
+                  <button class="agent-card" data-open-agent="fund_setup_import">
+                    <div class="agent-card-head">
+                      <strong>Fund Setup & Import Agent</strong>
+                      <span class="badge info">PDF import</span>
+                    </div>
+                    <p>
+                      Upload a PPM, fact sheet, or fund document and extract
+                      setup-ready data for fund creation and record import.
+                    </p>
+                    <small>Fund setup · PDF extraction · Draft import mapping</small>
+                  </button>
+
+                  <button class="agent-card" data-open-agent="one_pager_studio">
+                    <div class="agent-card-head">
+                      <strong>One-Pager Studio Agent</strong>
+                      <span class="badge info">Template-driven</span>
+                    </div>
+                    <p>
+                      Upload a client one-pager template and generate a draft
+                      using the latest fund data and portfolio highlights.
+                    </p>
+                    <small>Client templates · Fund snapshots · Draft generation</small>
+                  </button>
+
+                  <button class="agent-card" data-open-agent="bank_reconciliation">
+                    <div class="agent-card-head">
+                      <strong>Bank Reconciliation Agent</strong>
+                      <span class="badge info">Missing statement</span>
+                    </div>
+                    <p>
+                      March SVB bank statement is missing. Upload it to begin
+                      extraction and reconciliation.
+                    </p>
+                    <small>Bank statements · Extraction · Reconciliation</small>
+                  </button>
+                </div>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <p class="eyebrow">Multi-Agent Pattern</p>
+                    <h3>How this scales</h3>
+                  </div>
+                </div>
+                <ul class="checklist">
+                  <li>One inbox, many specialist agents</li>
+                  <li>Each notification opens a focused conversation</li>
+                  <li>New agents can be added without redesigning the dashboard</li>
+                  <li>Bank, LP, KPI, setup, and template workflows stay separate and clear</li>
+                </ul>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section class="view hidden" id="tasks-view">
+          <header class="tasks-hero">
+            <div>
+              <p class="eyebrow">Pending Tasks</p>
+              <h2>Bank statement workbench</h2>
+              <p class="hero-copy">
+                First extract transactions from the uploaded statement. Then
+                reconcile those extracted rows against system events.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <button class="ghost-button" id="back-to-overview">
+                Back to overview
+              </button>
+            </div>
+          </header>
+
+          <section class="task-layout">
+            <aside class="task-list panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Queue</p>
+                  <h3>Tasks</h3>
+                </div>
+                <span class="badge info" id="task-count-badge">0 active</span>
+              </div>
+
+              <button class="task-item selected hidden" id="task-item-primary">
+                <div>
+                  <strong>March SVB statement</strong>
+                  <p>Northstar Ventures Fund II</p>
+                </div>
+                <span class="badge warning" id="task-item-status">
+                  Queued
+                </span>
+              </button>
+
+              <div class="empty-note">
+                Each uploaded statement moves through two clear steps:
+                extraction first, reconciliation second.
+              </div>
+            </aside>
+
+            <section class="task-detail">
+              <div class="stage-strip">
+                <article class="stage-card active" id="stage-extraction-card">
+                  <p class="eyebrow">Step 1</p>
+                  <h3>Extract Bank Statement</h3>
+                  <p class="stage-copy">
+                    Parse the file, normalize dates and amounts, and prepare a
+                    clean transaction list.
+                  </p>
+                  <span class="badge warning" id="stage-extraction-status">
+                    Waiting
+                  </span>
+                </article>
+
+                <article class="stage-card" id="stage-reconciliation-card">
+                  <p class="eyebrow">Step 2</p>
+                  <h3>Reconcile Statement</h3>
+                  <p class="stage-copy">
+                    For each bank transaction, find candidate system events or
+                    manually match it.
+                  </p>
+                  <span class="badge info" id="stage-reconciliation-status">
+                    Locked until extraction
+                  </span>
+                </article>
+              </div>
+
+              <div class="panel detail-panel" id="extraction-stage">
+                <div class="panel-head">
+                  <div>
+                    <p class="eyebrow">Step 1</p>
+                    <h3 id="detail-title">Extract bank statement</h3>
+                  </div>
+                  <span class="badge info" id="extraction-status">Waiting</span>
+                </div>
+
+                <div class="timeline">
+                  <div class="timeline-item done">
+                    <span></span>
+                    <p>Task created from assistant workflow</p>
+                  </div>
+                  <div class="timeline-item" id="timeline-validate">
+                    <span></span>
+                    <p>Validate uploaded statement and source account</p>
+                  </div>
+                  <div class="timeline-item" id="timeline-parse">
+                    <span></span>
+                    <p>Extract transaction rows from the statement</p>
+                  </div>
+                  <div class="timeline-item" id="timeline-normalize">
+                    <span></span>
+                    <p>Normalize dates, amounts, and descriptions</p>
+                  </div>
+                </div>
+
+                <div class="stage-results hidden" id="extraction-results">
+                  <div class="task-summary-grid">
+                    <article class="summary-card">
+                      <p class="stat-label">Statement</p>
+                      <h3 id="summary-file">March bank statement pending upload</h3>
+                      <span class="stat-foot">SVB Operating 0219</span>
+                    </article>
+                    <article class="summary-card">
+                      <p class="stat-label">Transactions Extracted</p>
+                      <h3 id="summary-total-transactions">0</h3>
+                      <span class="stat-foot">Clean rows from statement</span>
+                    </article>
+                    <article class="summary-card">
+                      <p class="stat-label">Credits</p>
+                      <h3 id="summary-credits">0</h3>
+                      <span class="stat-foot">Incoming bank transactions</span>
+                    </article>
+                    <article class="summary-card">
+                      <p class="stat-label">Debits</p>
+                      <h3 id="summary-debits">0</h3>
+                      <span class="stat-foot">Outgoing bank transactions</span>
+                    </article>
+                  </div>
+
+                  <div class="panel soft-panel">
+                    <div class="panel-head">
+                      <div>
+                        <p class="eyebrow">Extraction Output</p>
+                        <h3>Sample extracted transactions</h3>
+                      </div>
+                      <span class="badge info">Normalized</span>
+                    </div>
+
+                    <div class="table-wrap">
+                      <table>
+                        <thead>
+                          <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Direction</th>
+                            <th>Amount</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr>
+                            <td>14 Mar 2026</td>
+                            <td>Horizon Ridge Capital Contribution</td>
+                            <td>Credit</td>
+                            <td>$1,000,000</td>
+                          </tr>
+                          <tr>
+                            <td>15 Mar 2026</td>
+                            <td>Aurora Stack wire</td>
+                            <td>Debit</td>
+                            <td>$1,350,000</td>
+                          </tr>
+                          <tr>
+                            <td>18 Mar 2026</td>
+                            <td>SVB miscellaneous credit</td>
+                            <td>Credit</td>
+                            <td>$9,800</td>
+                          </tr>
+                          <tr>
+                            <td>20 Mar 2026</td>
+                            <td>Cedar Peak incoming transfer</td>
+                            <td>Credit</td>
+                            <td>$2,600,000</td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <div class="hero-actions">
+                    <button class="ghost-button" id="review-extraction-later">
+                      Review later
+                    </button>
+                    <button class="primary-button" id="proceed-to-reconciliation">
+                      Start reconciliation
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel detail-panel hidden" id="reconciliation-stage">
+                <div class="panel-head">
+                  <div>
+                    <p class="eyebrow">Step 2</p>
+                    <h3>Reconcile extracted bank transactions</h3>
+                  </div>
+                  <span class="badge info" id="reconciliation-status">Waiting</span>
+                </div>
+
+                <div class="consent-banner">
+                  <div>
+                    <p class="eyebrow">User Confirmation</p>
+                    <h4>Nothing is saved automatically</h4>
+                    <p class="result-copy">
+                      The system suggests matching events for each bank
+                      transaction. Reviewers confirm the suggestion or create a
+                      manual match when the system cannot decide.
+                    </p>
+                  </div>
+                  <span class="badge warning" id="consent-state">
+                    Awaiting review
+                  </span>
+                </div>
+
+                <section class="triage-grid">
+                  <article class="triage-card">
+                    <p class="eyebrow">Suggested Matches</p>
+                    <h4 id="summary-matched">118</h4>
+                    <p class="result-copy">
+                      Transactions where the system found strong candidate
+                      events.
+                    </p>
+                  </article>
+                  <article class="triage-card">
+                    <p class="eyebrow">Needs Manual Match</p>
+                    <h4 id="summary-review">7</h4>
+                    <p class="result-copy">
+                      Partial receipts, combined flows, or no confident match.
+                    </p>
+                  </article>
+                  <article class="triage-card">
+                    <p class="eyebrow">Review Progress</p>
+                    <h4 id="summary-reviewed-count">0 of 142</h4>
+                    <p class="result-copy">
+                      <span id="summary-reviewed-copy">
+                        Every extracted transaction can be reviewed and edited individually.
+                      </span>
+                    </p>
+                  </article>
+                </section>
+
+                <section class="transaction-review-shell">
+                  <div class="panel-head">
+                    <div>
+                      <p class="eyebrow">Transaction-Centric Review</p>
+                      <h4>Review all extracted bank transactions individually</h4>
+                    </div>
+                    <span class="badge info" id="transaction-review-badge">
+                      142 extracted transactions
+                    </span>
+                  </div>
+
+                  <div class="transaction-toolbar">
+                    <input
+                      class="search-input wide-search"
+                      id="transaction-search"
+                      type="search"
+                      placeholder="Search transaction description, date, amount"
+                    />
+                  </div>
+
+                  <div class="review-progress-panel">
+                    <div>
+                      <p class="eyebrow">Progress</p>
+                      <h4 id="review-progress-label">Reviewed 0 of 142 transactions</h4>
+                    </div>
+                    <div class="progress-bar-track" aria-hidden="true">
+                      <div class="progress-bar-fill" id="review-progress-fill"></div>
+                    </div>
+                  </div>
+
+                  <div class="review-state-tabs" role="tablist" aria-label="Transaction review states">
+                    <button class="state-filter-tab active" data-state-filter="all">
+                      All
+                    </button>
+                    <button class="state-filter-tab" data-state-filter="unreviewed">
+                      Unreviewed
+                    </button>
+                    <button class="state-filter-tab" data-state-filter="draft">
+                      Draft
+                    </button>
+                    <button class="state-filter-tab" data-state-filter="manual">
+                      Manual
+                    </button>
+                    <button class="state-filter-tab" data-state-filter="approved">
+                      Approved
+                    </button>
+                    <button class="state-filter-tab" data-state-filter="unmatched">
+                      Unmatched
+                    </button>
+                  </div>
+
+                  <div class="transaction-review-layout">
+                    <aside class="transaction-list" id="transaction-list"></aside>
+
+                    <section class="transaction-detail panel">
+                      <div class="panel-head">
+                        <div>
+                          <p class="eyebrow">Selected Bank Transaction</p>
+                          <h4 id="selected-transaction-title">
+                            Select a bank transaction
+                          </h4>
+                        </div>
+                        <div class="detail-actions">
+                          <button class="ghost-button small-button" id="previous-transaction">
+                            Previous
+                          </button>
+                          <button class="ghost-button small-button" id="next-transaction">
+                            Next
+                          </button>
+                          <span class="badge warning" id="selected-transaction-state">
+                            Review required
+                          </span>
+                        </div>
+                      </div>
+
+                      <div class="transaction-meta" id="transaction-meta"></div>
+
+                      <div class="citation-panel">
+                        <div class="section-title-row">
+                          <div>
+                            <p class="eyebrow">Evidence</p>
+                            <h4>Citations and source traces</h4>
+                          </div>
+                        </div>
+                        <div id="citation-list" class="citation-list"></div>
+                      </div>
+
+                      <div class="candidate-section">
+                        <div class="section-title-row">
+                          <div>
+                            <p class="eyebrow">System Suggestions</p>
+                            <h4>Candidate matching events</h4>
+                          </div>
+                          <button class="ghost-button small-button" id="confirm-candidate-match">
+                            Confirm selected candidate
+                          </button>
+                        </div>
+                        <div id="candidate-list" class="candidate-list"></div>
+                      </div>
+
+                      <div class="manual-match-panel">
+                        <div class="section-title-row">
+                          <div>
+                            <p class="eyebrow">Fallback</p>
+                            <h4>Manually match this bank transaction</h4>
+                          </div>
+                          <button class="ghost-button small-button" id="mark-unmatched">
+                            Keep unmatched
+                          </button>
+                        </div>
+
+                        <div class="manual-form-grid">
+                          <label>
+                            <span>Event type</span>
+                            <select id="manual-event-type">
+                              <option>Capital Call Receipt</option>
+                              <option>Investment Wire</option>
+                              <option>Expense Payment</option>
+                              <option>Income Credit</option>
+                            </select>
+                          </label>
+                          <label>
+                            <span>Matching system event</span>
+                            <select id="manual-event-target">
+                              <option>Horizon Ridge LP - March call receipt</option>
+                              <option>Cedar Peak LP - Combined March notices</option>
+                              <option>Aurora Stack - Convertible note wire</option>
+                              <option>SVB Interest Income - March credit</option>
+                            </select>
+                          </label>
+                          <label class="manual-note-field">
+                            <span>Reviewer note</span>
+                            <input
+                              id="manual-note"
+                              type="text"
+                              placeholder="Explain why you are matching this manually"
+                            />
+                          </label>
+                        </div>
+
+                        <div class="hero-actions">
+                          <button class="primary-button" id="propose-manual-match">
+                            Propose manual match
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="manual-match-panel">
+                        <div class="section-title-row">
+                          <div>
+                            <p class="eyebrow">Individual Edit</p>
+                            <h4>Edit this transaction review</h4>
+                          </div>
+                          <button class="ghost-button small-button" id="save-transaction-draft">
+                            Save transaction draft
+                          </button>
+                        </div>
+
+                        <div class="manual-form-grid">
+                          <label>
+                            <span>Review decision</span>
+                            <select id="transaction-review-decision">
+                              <option>Needs review</option>
+                              <option>Approve suggested match</option>
+                              <option>Approve manual match</option>
+                              <option>Keep unmatched</option>
+                            </select>
+                          </label>
+                          <label>
+                            <span>Override expected amount</span>
+                            <input
+                              id="transaction-override-amount"
+                              type="number"
+                              placeholder="Optional amount override"
+                            />
+                          </label>
+                          <label class="manual-note-field">
+                            <span>Reviewer comment</span>
+                            <input
+                              id="transaction-editor-note"
+                              type="text"
+                              placeholder="Capture the reasoning for this specific transaction"
+                            />
+                          </label>
+                        </div>
+
+                        <div class="hero-actions">
+                          <button class="primary-button" id="approve-transaction-review">
+                            Approve this transaction
+                          </button>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </section>
+              </div>
+            </section>
+          </section>
+        </section>
+
+        <section class="view hidden" id="capital-calls-view">
+          <header class="hero">
+            <div>
+              <p class="eyebrow">Capital Calls</p>
+              <h2>Notice and receipt command center</h2>
+              <p class="hero-copy">
+                Track notices, partner-level receipts, short payments, and
+                combined bank credits in one operating view.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <button class="ghost-button" data-view-target="tasks-view">
+                Review reconciliation
+              </button>
+              <button class="primary-button" data-open-panel="chat">
+                Upload statement
+              </button>
+            </div>
+          </header>
+
+          <section class="stats-grid module-stats">
+            <article class="summary-card">
+              <p class="stat-label">Open Notices</p>
+              <h3>6</h3>
+              <span class="stat-foot">March 2026 cycle</span>
+            </article>
+            <article class="summary-card">
+              <p class="stat-label">Amount Called</p>
+              <h3>$22.4M</h3>
+              <span class="stat-foot">Across 18 partners</span>
+            </article>
+            <article class="summary-card">
+              <p class="stat-label">Receipts Posted</p>
+              <h3>$12.6M</h3>
+              <span class="stat-foot">8 auto-matched credits</span>
+            </article>
+            <article class="summary-card">
+              <p class="stat-label">Still Outstanding</p>
+              <h3>$9.8M</h3>
+              <span class="stat-foot">Includes partial receipts</span>
+            </article>
+          </section>
+
+          <section class="overview-grid module-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Partner Receipts</p>
+                  <h3>March capital call status</h3>
+                </div>
+                <span class="badge warning">6 open items</span>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Partner</th>
+                      <th>Notice</th>
+                      <th>Received</th>
+                      <th>Balance</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Horizon Ridge LP</td>
+                      <td>$1.42M</td>
+                      <td>$1.00M</td>
+                      <td>$420K</td>
+                      <td><span class="badge warning">Partial receipt</span></td>
+                    </tr>
+                    <tr>
+                      <td>Cedar Peak LP</td>
+                      <td>$2.60M</td>
+                      <td>$2.60M</td>
+                      <td>$0</td>
+                      <td><span class="badge info">Combined credit</span></td>
+                    </tr>
+                    <tr>
+                      <td>Orchid Harbor LP</td>
+                      <td>$980K</td>
+                      <td>$980K</td>
+                      <td>$0</td>
+                      <td><span class="badge success">Matched</span></td>
+                    </tr>
+                    <tr>
+                      <td>Northstar GP</td>
+                      <td>$420K</td>
+                      <td>$420K</td>
+                      <td>$0</td>
+                      <td><span class="badge success">Matched</span></td>
+                    </tr>
+                    <tr>
+                      <td>Blue Summit LP</td>
+                      <td>$1.85M</td>
+                      <td>$0</td>
+                      <td>$1.85M</td>
+                      <td><span class="badge warning">Awaiting receipt</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="stack">
+              <article class="panel highlight-card">
+                <div class="panel-head">
+                  <div>
+                    <p class="eyebrow">Receipt Insights</p>
+                    <h3>Partner payment patterns</h3>
+                  </div>
+                </div>
+                <ul class="checklist">
+                  <li>2 partners settled on exact amount and same-day value date</li>
+                  <li>1 partner bank credit likely covers two notices</li>
+                  <li>1 partner short-paid and needs follow-up</li>
+                  <li>1 notice has no receipt or bank credit yet</li>
+                </ul>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <p class="eyebrow">Follow-up Queue</p>
+                    <h3>Next actions</h3>
+                  </div>
+                </div>
+                <div class="key-list">
+                  <div class="key-row">
+                    <span>Short payment outreach</span>
+                    <strong>Horizon Ridge LP</strong>
+                  </div>
+                  <div class="key-row">
+                    <span>Allocate combined credit</span>
+                    <strong>Cedar Peak LP</strong>
+                  </div>
+                  <div class="key-row">
+                    <span>Reminder for unpaid notice</span>
+                    <strong>Blue Summit LP</strong>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section class="view hidden" id="investments-view">
+          <header class="hero">
+            <div>
+              <p class="eyebrow">Investments</p>
+              <h2>Deployment and wire tracking</h2>
+              <p class="hero-copy">
+                Monitor investment approvals, outgoing wires, and bank debit
+                confirmation for every portfolio company transaction.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <button class="ghost-button" data-view-target="tasks-view">
+                Open pending tasks
+              </button>
+              <button class="primary-button">New investment</button>
+            </div>
+          </header>
+
+          <section class="stats-grid module-stats">
+            <article class="summary-card">
+              <p class="stat-label">Committed to Deals</p>
+              <h3>$268.4M</h3>
+              <span class="stat-foot">14 active portfolio positions</span>
+            </article>
+            <article class="summary-card">
+              <p class="stat-label">Unsettled Wires</p>
+              <h3>2</h3>
+              <span class="stat-foot">Awaiting bank debit match</span>
+            </article>
+            <article class="summary-card">
+              <p class="stat-label">This Month</p>
+              <h3>$4.1M</h3>
+              <span class="stat-foot">New capital deployed</span>
+            </article>
+            <article class="summary-card">
+              <p class="stat-label">Realizations</p>
+              <h3>$38.7M</h3>
+              <span class="stat-foot">Gross proceeds to date</span>
+            </article>
+          </section>
+
+          <section class="overview-grid module-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Investment Activity</p>
+                  <h3>Pending and recent wires</h3>
+                </div>
+                <span class="badge info">2 debits in progress</span>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Company</th>
+                      <th>Instrument</th>
+                      <th>Amount</th>
+                      <th>Bank state</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Lattice Bio</td>
+                      <td>Series C Preferred</td>
+                      <td>$2.75M</td>
+                      <td>Debit found</td>
+                      <td><span class="badge success">Matched</span></td>
+                    </tr>
+                    <tr>
+                      <td>Aurora Stack</td>
+                      <td>Convertible note</td>
+                      <td>$1.35M</td>
+                      <td>Debit pending</td>
+                      <td><span class="badge warning">Awaiting bank</span></td>
+                    </tr>
+                    <tr>
+                      <td>Helio Robotics</td>
+                      <td>Bridge SAFE</td>
+                      <td>$850K</td>
+                      <td>Debit found</td>
+                      <td><span class="badge info">Confirm reference</span></td>
+                    </tr>
+                    <tr>
+                      <td>ApexCloud</td>
+                      <td>Exit proceeds</td>
+                      <td>$12.4M</td>
+                      <td>Credit matched</td>
+                      <td><span class="badge success">Realized</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="stack">
+              <article class="panel highlight-card blue-highlight">
+                <div class="panel-head">
+                  <div>
+                    <p class="eyebrow">Portfolio Focus</p>
+                    <h3>Deployment signals</h3>
+                  </div>
+                </div>
+                <ul class="checklist">
+                  <li>Largest recent outflow was Lattice Bio Series C</li>
+                  <li>One pending debit needs bank reference confirmation</li>
+                  <li>Exit proceeds from ApexCloud already reconciled</li>
+                </ul>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <p class="eyebrow">Bank Matching</p>
+                    <h3>Wire readiness</h3>
+                  </div>
+                </div>
+                <div class="key-list">
+                  <div class="key-row">
+                    <span>Matched outgoing debits</span>
+                    <strong>$3.60M</strong>
+                  </div>
+                  <div class="key-row">
+                    <span>Pending debit verification</span>
+                    <strong>$1.35M</strong>
+                  </div>
+                  <div class="key-row">
+                    <span>Requires manual reference edit</span>
+                    <strong>1 transaction</strong>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section class="view hidden" id="expenses-view">
+          <header class="hero">
+            <div>
+              <p class="eyebrow">Expenses</p>
+              <h2>Operating cash outflows</h2>
+              <p class="hero-copy">
+                Review fund expenses, management fees, vendor payments, and the
+                bank debits tied to each operational outflow.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <button class="ghost-button" data-view-target="tasks-view">
+                View review queue
+              </button>
+              <button class="primary-button">Record expense</button>
+            </div>
+          </header>
+
+          <section class="stats-grid module-stats">
+            <article class="summary-card">
+              <p class="stat-label">Quarterly Spend</p>
+              <h3>$684K</h3>
+              <span class="stat-foot">Legal, audit, admin, travel</span>
+            </article>
+            <article class="summary-card">
+              <p class="stat-label">Management Fees</p>
+              <h3>$1.8M</h3>
+              <span class="stat-foot">Posted for current quarter</span>
+            </article>
+            <article class="summary-card">
+              <p class="stat-label">Unreconciled Debits</p>
+              <h3>3</h3>
+              <span class="stat-foot">Require manual confirmation</span>
+            </article>
+            <article class="summary-card">
+              <p class="stat-label">Approved Vendors</p>
+              <h3>27</h3>
+              <span class="stat-foot">Active payment profiles</span>
+            </article>
+          </section>
+
+          <section class="overview-grid module-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Expense Ledger</p>
+                  <h3>Payments and accruals</h3>
+                </div>
+                <span class="badge warning">3 unreconciled</span>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Vendor</th>
+                      <th>Type</th>
+                      <th>Amount</th>
+                      <th>Bank state</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Harbor Legal LLP</td>
+                      <td>Legal fees</td>
+                      <td>$92K</td>
+                      <td>Debit matched</td>
+                      <td><span class="badge success">Paid</span></td>
+                    </tr>
+                    <tr>
+                      <td>Summit Audit</td>
+                      <td>Audit fees</td>
+                      <td>$54K</td>
+                      <td>Debit found</td>
+                      <td><span class="badge info">Classify</span></td>
+                    </tr>
+                    <tr>
+                      <td>Northstar Management Co.</td>
+                      <td>Management fee</td>
+                      <td>$1.8M</td>
+                      <td>Debit pending</td>
+                      <td><span class="badge warning">Awaiting bank</span></td>
+                    </tr>
+                    <tr>
+                      <td>Skyline Admin Services</td>
+                      <td>Fund admin</td>
+                      <td>$38K</td>
+                      <td>Debit matched</td>
+                      <td><span class="badge success">Paid</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="stack">
+              <article class="panel highlight-card">
+                <div class="panel-head">
+                  <div>
+                    <p class="eyebrow">Expense Controls</p>
+                    <h3>What needs attention</h3>
+                  </div>
+                </div>
+                <ul class="checklist">
+                  <li>One management fee debit has not appeared in bank yet</li>
+                  <li>One audit payment needs chart-of-accounts mapping</li>
+                  <li>All legal and admin debits are already tied out</li>
+                </ul>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <p class="eyebrow">Cash Breakdown</p>
+                    <h3>Top operating costs</h3>
+                  </div>
+                </div>
+                <div class="key-list">
+                  <div class="key-row">
+                    <span>Management fees</span>
+                    <strong>73%</strong>
+                  </div>
+                  <div class="key-row">
+                    <span>Legal and compliance</span>
+                    <strong>21%</strong>
+                  </div>
+                  <div class="key-row">
+                    <span>Other admin</span>
+                    <strong>6%</strong>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section class="view hidden" id="income-view">
+          <header class="hero">
+            <div>
+              <p class="eyebrow">Income</p>
+              <h2>Cash inflows and realized proceeds</h2>
+              <p class="hero-copy">
+                Capture bank interest, dividends, and realization proceeds while
+                keeping classification and reconciliation clear.
+              </p>
+            </div>
+            <div class="hero-actions">
+              <button class="ghost-button" data-view-target="tasks-view">
+                Open mismatch queue
+              </button>
+              <button class="primary-button">Record income</button>
+            </div>
+          </header>
+
+          <section class="stats-grid module-stats">
+            <article class="summary-card">
+              <p class="stat-label">Interest Income</p>
+              <h3>$146K</h3>
+              <span class="stat-foot">YTD across operating accounts</span>
+            </article>
+            <article class="summary-card">
+              <p class="stat-label">Dividend Income</p>
+              <h3>$2.9M</h3>
+              <span class="stat-foot">3 portfolio issuers</span>
+            </article>
+            <article class="summary-card">
+              <p class="stat-label">Sale Proceeds</p>
+              <h3>$38.7M</h3>
+              <span class="stat-foot">Gross realized value</span>
+            </article>
+            <article class="summary-card">
+              <p class="stat-label">Credits To Classify</p>
+              <h3>1</h3>
+              <span class="stat-foot">Editable in review queue</span>
+            </article>
+          </section>
+
+          <section class="overview-grid module-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Income Register</p>
+                  <h3>Recent inflows</h3>
+                </div>
+                <span class="badge info">1 item under review</span>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Source</th>
+                      <th>Type</th>
+                      <th>Amount</th>
+                      <th>Bank state</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Silicon Valley Bank</td>
+                      <td>Interest</td>
+                      <td>$9.8K</td>
+                      <td>Credit found</td>
+                      <td><span class="badge warning">Classify</span></td>
+                    </tr>
+                    <tr>
+                      <td>Lattice Bio</td>
+                      <td>Dividend</td>
+                      <td>$1.2M</td>
+                      <td>Credit matched</td>
+                      <td><span class="badge success">Posted</span></td>
+                    </tr>
+                    <tr>
+                      <td>ApexCloud</td>
+                      <td>Sale proceeds</td>
+                      <td>$12.4M</td>
+                      <td>Credit matched</td>
+                      <td><span class="badge success">Realized</span></td>
+                    </tr>
+                    <tr>
+                      <td>Harbor Compute</td>
+                      <td>Dividend</td>
+                      <td>$420K</td>
+                      <td>Credit matched</td>
+                      <td><span class="badge success">Posted</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="stack">
+              <article class="panel highlight-card blue-highlight">
+                <div class="panel-head">
+                  <div>
+                    <p class="eyebrow">Income Signals</p>
+                    <h3>Classification overview</h3>
+                  </div>
+                </div>
+                <ul class="checklist">
+                  <li>All dividend receipts have exact amount matches</li>
+                  <li>One interest-like bank credit needs final mapping</li>
+                  <li>Realization proceeds are fully reconciled</li>
+                </ul>
+              </article>
+
+              <article class="panel">
+                <div class="panel-head">
+                  <div>
+                    <p class="eyebrow">GL Readiness</p>
+                    <h3>Posting posture</h3>
+                  </div>
+                </div>
+                <div class="key-list">
+                  <div class="key-row">
+                    <span>Auto-posted credits</span>
+                    <strong>5</strong>
+                  </div>
+                  <div class="key-row">
+                    <span>Needs manual GL mapping</span>
+                    <strong>1</strong>
+                  </div>
+                  <div class="key-row">
+                    <span>Realized exits posted</span>
+                    <strong>100%</strong>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <section class="assistant-panel hidden" id="assistant-panel" aria-live="polite">
+      <div class="assistant-header">
+        <div>
+          <p class="eyebrow" id="assistant-eyebrow">Ops Assistant</p>
+          <h3 id="assistant-title">Bank Statement Intake</h3>
+        </div>
+        <button class="icon-button" id="close-panel" aria-label="Close assistant">
+          ×
+        </button>
+      </div>
+
+      <div class="chat-thread" id="chat-thread">
+      </div>
+
+      <div class="upload-card" id="upload-card">
+        <label for="statement-upload" class="upload-label">
+          <span id="upload-label-title">Upload bank statement</span>
+          <small id="upload-label-copy">CSV, XLSX or PDF</small>
+        </label>
+        <input id="statement-upload" type="file" />
+      </div>
+
+      <div class="confirm-card hidden" id="agent-action-card">
+        <p class="confirm-title" id="agent-action-title">Agent action</p>
+        <p class="notification-copy" id="agent-action-copy"></p>
+        <div class="confirm-actions">
+          <button class="ghost-button" id="agent-secondary-action">Review first</button>
+          <button class="primary-button" id="agent-primary-action">Confirm</button>
+        </div>
+      </div>
+
+      <div class="confirm-card hidden" id="confirm-card">
+        <p class="confirm-title" id="confirm-title-text">Do you want to extract transactions from this bank statement?</p>
+        <div class="confirm-actions">
+          <button class="ghost-button" id="confirm-later">Not now</button>
+          <button class="primary-button" id="confirm-reconcile">Yes, extract</button>
+        </div>
+      </div>
+
+      <div class="confirm-card hidden" id="artifact-card">
+        <p class="confirm-title" id="artifact-title">Mapped template sections</p>
+        <p class="notification-copy" id="artifact-copy"></p>
+        <div class="artifact-grid" id="artifact-grid"></div>
+        <div class="confirm-actions">
+          <button class="ghost-button" id="artifact-secondary-action">Review sources</button>
+          <button class="primary-button" id="artifact-primary-action">Generate draft</button>
+        </div>
+      </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs/dist/pptxgen.bundle.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
